@@ -1,0 +1,948 @@
+================================================================
+ЧАСТИНА 1 — ІНСТРУКЦІЯ ЯК ВСТАВИТИ КОД
+================================================================
+
+1. Увійдіть до редактора вашого сайту Tilda.
+2. Додайте новий блок — оберіть "Інші блоки" → T123 (HTML-блок).
+3. Натисніть "Редагувати вміст" (іконка олівця) на блоці T123.
+4. Скопіюйте весь код між мітками === ПОЧАТОК КОДУ === та === КІНЕЦЬ КОДУ ===
+5. Вставте скопійований код у поле редактора T123.
+6. Натисніть "Зберегти" та "Опублікувати сторінку".
+
+Важливо:
+- Код вставляти ПОВНІСТЮ, від <style> до кінцевого </script>
+- Не змінюйте нічого поза блоком CONFIG у тегу <script>
+- Якщо щось не відображається — перевірте, чи вставлено увесь код без обрізань
+- Для зміни контенту — читайте Частину 3 цього файлу
+
+================================================================
+ЧАСТИНА 2 — КОД ДЛЯ ВСТАВКИ В TILDA T123
+================================================================
+
+=== ПОЧАТОК КОДУ ===
+
+<style>
+/* ============================================================
+   ПОРТФОЛІО — ЛЕНДІНГИ ДЛЯ ЛОКАЛЬНОГО БІЗНЕСУ В УКРАЇНІ
+   Блок T123 для Tilda
+   ============================================================ */
+
+#portfolio-root *,
+#portfolio-root *::before,
+#portfolio-root *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+#portfolio-root {
+  font-family: 'Manrope', 'Arial', sans-serif;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Manrope:wght@400;500;600&display=swap');
+
+/* ---------- HERO ---------- */
+#portfolio-root .pr-hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2rem 2rem 3rem;
+  position: relative;
+  overflow: hidden;
+}
+
+#portfolio-root .pr-hero::before {
+  content: '';
+  position: absolute;
+  top: -120px; right: -100px;
+  width: 500px; height: 500px;
+  border-radius: 50%;
+  pointer-events: none;
+  transition: background 0.5s;
+}
+
+#portfolio-root .pr-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  z-index: 2;
+  opacity: 0;
+  transform: translateY(-16px);
+  animation: pr-fadedown 0.6s ease forwards;
+  animation-delay: 0.1s;
+}
+
+#portfolio-root .pr-logo {
+  font-family: 'Unbounded', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  line-height: 1.3;
+}
+
+#portfolio-root .pr-logo-sub {
+  display: block;
+  font-size: 0.65rem;
+  font-weight: 400;
+  font-family: 'Manrope', sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+#portfolio-root .pr-nav-btn {
+  font-family: 'Manrope', sans-serif !important;
+  font-weight: 600 !important;
+  font-size: 0.85rem !important;
+  padding: 0.6rem 1.4rem !important;
+  border-radius: 100px !important;
+  text-decoration: none !important;
+  transition: opacity 0.2s, transform 0.15s !important;
+  white-space: nowrap !important;
+  display: inline-block !important;
+  border: none !important;
+}
+
+#portfolio-root .pr-nav-btn:hover {
+  opacity: 0.85 !important;
+  transform: scale(1.03) !important;
+}
+
+#portfolio-root .pr-hero-content {
+  position: relative;
+  z-index: 2;
+  padding-top: 4rem;
+}
+
+#portfolio-root .pr-hero-tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.9rem;
+  border-radius: 100px;
+  margin-bottom: 2rem;
+  opacity: 0;
+  transform: translateY(12px);
+  animation: pr-fadeup 0.6s ease forwards;
+  animation-delay: 0.25s;
+}
+
+#portfolio-root .pr-hero-heading {
+  font-family: 'Unbounded', sans-serif;
+  font-weight: 900;
+  font-size: clamp(2.6rem, 7vw, 6.5rem);
+  line-height: 1.0;
+  letter-spacing: -0.02em;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: pr-fadeup 0.7s ease forwards;
+  animation-delay: 0.4s;
+}
+
+#portfolio-root .pr-hero-sub {
+  margin-top: 2rem;
+  max-width: 520px;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  opacity: 0;
+  transform: translateY(16px);
+  animation: pr-fadeup 0.7s ease forwards;
+  animation-delay: 0.6s;
+}
+
+#portfolio-root .pr-hero-footer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  position: relative;
+  z-index: 2;
+  gap: 1rem;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: pr-fadein 0.8s ease forwards;
+  animation-delay: 0.85s;
+}
+
+#portfolio-root .pr-promo-pill {
+  border-radius: 16px;
+  padding: 1rem 1.5rem;
+  max-width: 360px;
+}
+
+#portfolio-root .pr-pill-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 0.35rem;
+}
+
+#portfolio-root .pr-pill-price {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 2rem;
+  font-weight: 900;
+  margin-top: 0.3rem;
+}
+
+#portfolio-root .pr-pill-text {
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+#portfolio-root .pr-scroll-hint {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+#portfolio-root .pr-scroll-hint::before {
+  content: '';
+  display: block;
+  width: 1px;
+  height: 40px;
+}
+
+/* ---------- SECTIONS ---------- */
+#portfolio-root .pr-section {
+  padding: 5rem 2rem;
+}
+
+#portfolio-root .pr-section-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+#portfolio-root .pr-section-title {
+  font-family: 'Unbounded', sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.6rem, 4vw, 2.8rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin-bottom: 3rem;
+}
+
+/* ---------- NICHES ---------- */
+#portfolio-root .pr-niches-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+#portfolio-root .pr-niche-card {
+  border-radius: 16px;
+  padding: 1.5rem;
+  border: 1px solid transparent;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+#portfolio-root .pr-niche-card.pr-visible {
+  animation: pr-fadeup 0.5s ease forwards;
+}
+
+#portfolio-root .pr-niche-card:hover {
+  transform: translateY(-4px);
+}
+
+#portfolio-root .pr-niche-icon-wrap {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  font-weight: 700;
+  font-family: 'Unbounded', sans-serif;
+}
+
+#portfolio-root .pr-niche-label {
+  font-family: 'Unbounded', sans-serif;
+  font-weight: 700;
+  font-size: 0.82rem;
+  margin-bottom: 0.4rem;
+  line-height: 1.3;
+}
+
+#portfolio-root .pr-niche-desc {
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+#portfolio-root .pr-niche-cta {
+  cursor: pointer;
+}
+
+#portfolio-root .pr-niche-cta .pr-niche-label::after {
+  content: ' ->';
+}
+
+/* ---------- HOW IT WORKS ---------- */
+#portfolio-root .pr-how-section {
+  padding: 5rem 2rem;
+}
+
+#portfolio-root .pr-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+}
+
+#portfolio-root .pr-step-card {
+  padding-top: 1.5rem;
+  border-top: 1px solid;
+  opacity: 0;
+  transform: translateX(-16px);
+}
+
+#portfolio-root .pr-step-card.pr-visible {
+  animation: pr-fadeside 0.55s ease forwards;
+}
+
+#portfolio-root .pr-step-num {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 2.5rem;
+  font-weight: 900;
+  line-height: 1;
+  margin-bottom: 1rem;
+}
+
+#portfolio-root .pr-step-title {
+  font-family: 'Unbounded', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  margin-bottom: 0.6rem;
+}
+
+#portfolio-root .pr-step-text {
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+/* ---------- PROMO BLOCK ---------- */
+#portfolio-root .pr-promo-section {
+  padding: 5rem 2rem;
+}
+
+#portfolio-root .pr-promo-inner {
+  max-width: 780px;
+  border-radius: 24px;
+  padding: 3rem 2.5rem;
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  flex-wrap: wrap;
+}
+
+#portfolio-root .pr-promo-left {
+  flex: 1;
+  min-width: 200px;
+}
+
+#portfolio-root .pr-promo-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.9rem;
+  border-radius: 100px;
+  margin-bottom: 1rem;
+}
+
+#portfolio-root .pr-promo-price-big {
+  font-family: 'Unbounded', sans-serif;
+  font-weight: 900;
+  font-size: clamp(3rem, 8vw, 5rem);
+  line-height: 1;
+}
+
+#portfolio-root .pr-promo-pages {
+  font-size: 0.85rem;
+  margin-top: 0.4rem;
+}
+
+#portfolio-root .pr-promo-right {
+  flex: 2;
+  min-width: 220px;
+}
+
+#portfolio-root .pr-promo-desc {
+  font-size: 1rem;
+  line-height: 1.65;
+  margin-bottom: 1.5rem;
+}
+
+#portfolio-root .pr-promo-then {
+  font-size: 0.8rem;
+  margin-top: 0.75rem;
+}
+
+/* ---------- CTA BUTTON ---------- */
+#portfolio-root .pr-btn-tg {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0.6rem !important;
+  font-family: 'Manrope', sans-serif !important;
+  font-weight: 700 !important;
+  font-size: 0.95rem !important;
+  padding: 0.85rem 2rem !important;
+  border-radius: 100px !important;
+  text-decoration: none !important;
+  transition: opacity 0.2s, transform 0.15s !important;
+  border: none !important;
+  cursor: pointer !important;
+}
+
+#portfolio-root .pr-btn-tg:hover {
+  opacity: 0.88 !important;
+  transform: scale(1.03) !important;
+}
+
+#portfolio-root .pr-tg-svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  fill: currentColor;
+}
+
+/* ---------- FOOTER ---------- */
+#portfolio-root .pr-footer {
+  padding: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.82rem;
+}
+
+#portfolio-root .pr-footer-logo {
+  font-family: 'Unbounded', sans-serif;
+  font-weight: 700;
+  font-size: 0.82rem;
+  text-decoration: none;
+}
+
+/* ---------- ANIMATIONS ---------- */
+@keyframes pr-fadeup {
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes pr-fadedown {
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes pr-fadein {
+  to { opacity: 1; }
+}
+@keyframes pr-fadeside {
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 640px) {
+  #portfolio-root .pr-hero { padding: 1.5rem 1.5rem 2.5rem; }
+  #portfolio-root .pr-section,
+  #portfolio-root .pr-how-section,
+  #portfolio-root .pr-promo-section { padding: 3.5rem 1.5rem; }
+  #portfolio-root .pr-promo-inner { padding: 2rem 1.5rem; }
+  #portfolio-root .pr-hero-footer { flex-direction: column; align-items: flex-start; }
+  #portfolio-root .pr-promo-pill { max-width: 100%; }
+  #portfolio-root .pr-footer { flex-direction: column; align-items: flex-start; }
+}
+</style>
+
+<div id="portfolio-root">
+
+  <!-- HERO -->
+  <section class="pr-hero" id="pr-top">
+    <nav class="pr-nav">
+      <a href="#pr-top" class="pr-logo" id="pr-nav-logo">
+        [Ваше ім'я]
+        <span class="pr-logo-sub">Лендінги для бізнесу</span>
+      </a>
+      <a class="pr-nav-btn" id="pr-nav-cta" href="#">Написати</a>
+    </nav>
+
+    <div class="pr-hero-content">
+      <div class="pr-hero-tag" id="pr-hero-tag">Лендінги для локального бізнесу</div>
+      <h1 class="pr-hero-heading" id="pr-hero-heading"></h1>
+      <p class="pr-hero-sub" id="pr-hero-sub"></p>
+    </div>
+
+    <div class="pr-hero-footer">
+      <div class="pr-promo-pill" id="pr-hero-pill">
+        <div class="pr-pill-label" id="pr-pill-label"></div>
+        <div class="pr-pill-price" id="pr-pill-price"></div>
+        <div class="pr-pill-text" id="pr-pill-text"></div>
+      </div>
+      <div class="pr-scroll-hint" id="pr-scroll-hint">Гортати вниз</div>
+    </div>
+  </section>
+
+  <!-- NICHES -->
+  <section class="pr-section" id="pr-niches">
+    <div class="pr-section-label">Напрямки</div>
+    <h2 class="pr-section-title">Роботи по нішах бізнесу</h2>
+    <div class="pr-niches-grid" id="pr-niches-grid"></div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="pr-how-section" id="pr-how">
+    <div class="pr-section-label">Процес</div>
+    <h2 class="pr-section-title" id="pr-how-title"></h2>
+    <div class="pr-steps-grid" id="pr-steps-grid"></div>
+  </section>
+
+  <!-- PROMO -->
+  <section class="pr-promo-section" id="pr-promo">
+    <div class="pr-promo-inner" id="pr-promo-inner">
+      <div class="pr-promo-left">
+        <div class="pr-promo-badge" id="pr-promo-badge"></div>
+        <div class="pr-promo-price-big" id="pr-promo-price"></div>
+        <div class="pr-promo-pages" id="pr-promo-pages"></div>
+      </div>
+      <div class="pr-promo-right">
+        <p class="pr-promo-desc" id="pr-promo-desc"></p>
+        <a class="pr-btn-tg" id="pr-promo-cta" href="#">
+          <svg class="pr-tg-svg" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+          <span id="pr-cta-text">Написати в Telegram</span>
+        </a>
+        <p class="pr-promo-then" id="pr-promo-then"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="pr-footer" id="pr-footer">
+    <a href="#pr-top" class="pr-footer-logo" id="pr-footer-logo">Лендінги для бізнесу</a>
+    <span id="pr-footer-copy"></span>
+  </footer>
+
+</div>
+
+<script>
+/* ============================================================
+   CONFIG — ЗМІНЮЙТЕ ТУТ. НЕ ЧІПАЙТЕ КОД НИЖЧЕ РОЗПОДІЛЬНИКА
+   ============================================================ */
+var CONFIG = {
+
+  /* --- КОЛЬОРИ HERO (темна секція) --- */
+  colorHeroBg:          "#0d0d0d",  /* ЗМІНИТИ: фон героя */
+  colorHeroText:        "#f5f3ee",  /* ЗМІНИТИ: основний текст на героя */
+  colorHeroSubtext:     "#c8c5bc",  /* ЗМІНИТИ: допоміжний текст (підзаголовок) */
+  colorHeroAccent:      "#e8ff4a",  /* ЗМІНИТИ: акцентний колір (жовто-зелений) */
+  colorHeroAccentHover: "#c8df20",  /* ЗМІНИТИ: акцент при наведенні */
+  colorHeroScrollHint:  "#6b6860",  /* ЗМІНИТИ: колір підказки "гортати вниз" */
+  colorHeroPillBg:      "rgba(232,255,74,0.10)",  /* ЗМІНИТИ: фон плашки акції в героя */
+  colorHeroPillBorder:  "rgba(232,255,74,0.25)",  /* ЗМІНИТИ: рамка плашки акції */
+  colorHeroGlow:        "rgba(232,255,74,0.12)",   /* ЗМІНИТИ: сяйво у правому куті героя */
+
+  /* --- КОЛЬОРИ НІШІ (секція на білому) --- */
+  colorNichesBg:        "#f5f3ee",  /* ЗМІНИТИ: фон секції нішів */
+  colorNichesLabel:     "#6b6860",  /* ЗМІНИТИ: мітка "Напрямки" */
+  colorNichesTitle:     "#0d0d0d",  /* ЗМІНИТИ: заголовок "Роботи по нішах" */
+  colorNicheCardBg:     "#ffffff",  /* ЗМІНИТИ: фон картки ніші */
+  colorNicheCardBorder: "#e8e4db",  /* ЗМІНИТИ: рамка картки ніші */
+  colorNicheCardHoverBorder: "#c8c5bc", /* ЗМІНИТИ: рамка при наведенні */
+  colorNicheCardHoverShadow: "rgba(0,0,0,0.08)", /* ЗМІНИТИ: тінь при наведенні */
+  colorNicheLabel:      "#0d0d0d",  /* ЗМІНИТИ: назва ніші */
+  colorNicheDesc:       "#6b6860",  /* ЗМІНИТИ: опис ніші */
+  colorNicheIconBg:     "#f0ede6",  /* ЗМІНИТИ: фон іконки ніші */
+  colorNicheIconText:   "#0d0d0d",  /* ЗМІНИТИ: текст/буква в іконці */
+  colorNicheCtaBg:      "#0d0d0d",  /* ЗМІНИТИ: фон CTA-картки (остання) */
+  colorNicheCtaBorder:  "#0d0d0d",  /* ЗМІНИТИ: рамка CTA-картки */
+  colorNicheCtaLabel:   "#e8ff4a",  /* ЗМІНИТИ: текст назви CTA-картки */
+  colorNicheCtaDesc:    "#c8c5bc",  /* ЗМІНИТИ: текст опису CTA-картки */
+  colorNicheCtaIconBg:  "rgba(232,255,74,0.15)", /* ЗМІНИТИ: фон іконки CTA-картки */
+
+  /* --- КОЛЬОРИ HOW IT WORKS (темна секція) --- */
+  colorHowBg:           "#0d0d0d",  /* ЗМІНИТИ: фон секції процесу */
+  colorHowLabel:        "rgba(255,255,255,0.35)", /* ЗМІНИТИ: мітка "Процес" */
+  colorHowTitle:        "#f5f3ee",  /* ЗМІНИТИ: заголовок секції */
+  colorHowBorder:       "rgba(255,255,255,0.10)", /* ЗМІНИТИ: лінія над кроком */
+  colorHowNum:          "rgba(232,255,74,0.22)",  /* ЗМІНИТИ: великий номер кроку */
+  colorHowStepTitle:    "#f5f3ee",  /* ЗМІНИТИ: назва кроку */
+  colorHowStepText:     "#c8c5bc",  /* ЗМІНИТИ: текст кроку */
+
+  /* --- КОЛЬОРИ PROMO (секція акції) --- */
+  colorPromoBg:         "#f0ede6",  /* ЗМІНИТИ: фон секції акції */
+  colorPromoInnerBg:    "#0d0d0d",  /* ЗМІНИТИ: фон блоку всередині */
+  colorPromoBadgeBg:    "rgba(232,255,74,0.12)",  /* ЗМІНИТИ: фон бейджа */
+  colorPromoBadgeBorder:"rgba(232,255,74,0.30)",  /* ЗМІНИТИ: рамка бейджа */
+  colorPromoBadgeText:  "#e8ff4a",  /* ЗМІНИТИ: текст бейджа */
+  colorPromoPrice:      "#e8ff4a",  /* ЗМІНИТИ: великий цінник */
+  colorPromoPages:      "#c8c5bc",  /* ЗМІНИТИ: уточнення "до 7 секцій" */
+  colorPromoDesc:       "#c8c5bc",  /* ЗМІНИТИ: текст опису акції */
+  colorPromoThen:       "rgba(255,255,255,0.25)", /* ЗМІНИТИ: рядок "після акції" */
+
+  /* --- КОЛЬОРИ КНОПКИ TG --- */
+  colorBtnBg:           "#e8ff4a",  /* ЗМІНИТИ: фон кнопки Telegram */
+  colorBtnText:         "#0d0d0d",  /* ЗМІНИТИ: текст кнопки Telegram */
+
+  /* --- КОЛЬОРИ FOOTER --- */
+  colorFooterBg:        "#0d0d0d",  /* ЗМІНИТИ: фон футера */
+  colorFooterText:      "#6b6860",  /* ЗМІНИТИ: текст футера */
+  colorFooterLogo:      "#f5f3ee",  /* ЗМІНИТИ: колір логотипа у футері */
+
+  /* --------------------------------------------------------
+     КОНТАКТИ
+     -------------------------------------------------------- */
+  telegramUsername:     "your_telegram",      /* ЗМІНИТИ: ваш username в Telegram (без @) */
+  telegramBtnText:      "Написати в Telegram",/* ЗМІНИТИ: текст кнопки */
+
+  /* --------------------------------------------------------
+     ТЕКСТИ HERO
+     -------------------------------------------------------- */
+  heroTagText:    "Лендінги для локального бізнесу",  /* ЗМІНИТИ: мітка зверху */
+  heroLine1:      "Лендінг,",                          /* ЗМІНИТИ: 1-й рядок заголовку */
+  heroLine2:      "який продає",                       /* ЗМІНИТИ: 2-й рядок (акцентний) */
+  heroLine3:      "замість вас",                       /* ЗМІНИТИ: 3-й рядок */
+  heroSubtitle:   "Створюю сторінки для українських бізнесів, які заходять з телефону — i конвертують у клiєнтiв.", /* ЗМІНИТИ */
+  heroScrollText: "Гортати вниз",                      /* ЗМІНИТИ: підказка прокрутки */
+
+  /* --------------------------------------------------------
+     АКЦІЙНА ПРОПОЗИЦІЯ
+     -------------------------------------------------------- */
+  promoTitle:       "Перші 3 замовники",               /* ЗМІНИТИ: назва акції */
+  promoPrice:       "$150",                            /* ЗМІНИТИ: ціна акції */
+  promoPages:       "до 7 секцій",                     /* ЗМІНИТИ: обсяг роботи */
+  promoDescription: "Лендінг до 7 секцiй за фiксованою цiною. Акцiя дiє для перших трьох замовникiв.", /* ЗМІНИТИ */
+  regularPrice:     "вiд $500",                        /* ЗМІНИТИ: ціна після акції */
+
+  /* --------------------------------------------------------
+     КРОКИ "ЯК ЦЕ ПРАЦЮЄ"
+     -------------------------------------------------------- */
+  howTitle: "Як це працює",                            /* ЗМІНИТИ: заголовок секції */
+  steps: [
+    {
+      num:   "01",
+      title: "Консультацiя",                           /* ЗМІНИТИ */
+      text:  "Дзвiнок або переписка — розбираємося, що потрiбно саме вашому бiзнесу." /* ЗМІНИТИ */
+    },
+    {
+      num:   "02",
+      title: "Розробка",                               /* ЗМІНИТИ */
+      text:  "Пишу та верстаю лендiнг. Ви бачите прогрес i можете вносити правки." /* ЗМІНИТИ */
+    },
+    {
+      num:   "03",
+      title: "Запуск",                                 /* ЗМІНИТИ */
+      text:  "Передаю готовий сайт з iнструкцiєю та пiдтримкою пiсля здачi." /* ЗМІНИТИ */
+    }
+  ],
+
+  /* --------------------------------------------------------
+     НІШІ (картки)
+     Кожна картка: { abbr, label, desc }
+     abbr  — 1-2 букви для іконки (без емодзі!)
+     label — назва ніші
+     desc  — короткий опис
+     Остання картка завжди є CTA (кнопка "написати")
+     -------------------------------------------------------- */
+  niches: [
+    { abbr: "JK", label: "Доставка їжi",         desc: "Японська кухня, суші, рол" },
+    { abbr: "EK", label: "Клiнiнг",              desc: "Еко-прибирання квартир та офiсiв" },
+    { abbr: "E1", label: "Електрик 24/7",         desc: "Виклик майстра вдень i вночi" },
+    { abbr: "EK", label: "Електрика пiд ключ",   desc: "Проєкт, монтаж, щитова" },
+    { abbr: "EB", label: "Електрика для бiзнесу",desc: "Комерцiйнi об'єкти та офiси" },
+    { abbr: "GN", label: "Генератори",            desc: "Монтаж резервного живлення" },
+    { abbr: "BK", label: "Будiвництво",           desc: "Монтажнi роботи на об'єктах" },
+    { abbr: "SN", label: "Сантехнiка",            desc: "Ремонт i монтаж пiд ключ" },
+    { abbr: "KS", label: "Краса",                 desc: "Салони, перукарнi, майстри" },
+    { abbr: "MD", label: "Медицина",              desc: "Стоматологiя, клiнiки, лiкарi" },
+    { abbr: "KF", label: "Кафе",                  desc: "Меню, атмосфера, бронювання" },
+    { abbr: "+",  label: "Ваша нiша",             desc: "Замовити консультацiю" }
+  ]
+
+};
+/* ============================================================
+   КОД — НЕ ЗМІНЮВАТИ НИЖЧЕ ЦЬОГО РЯДКА
+   ============================================================ */
+
+(function() {
+
+  var tgLink = "https://t.me/" + CONFIG.telegramUsername;
+  var R = document.getElementById('portfolio-root');
+
+  function css(el, props) {
+    for (var k in props) el.style[k] = props[k];
+  }
+
+  function applyColors() {
+    var hero = R.querySelector('.pr-hero');
+    css(hero, { background: CONFIG.colorHeroBg, color: CONFIG.colorHeroText });
+    hero.querySelector('.pr-hero-tag').style.color = CONFIG.colorHeroAccent;
+    hero.querySelector('.pr-hero-tag').style.borderColor = CONFIG.colorHeroPillBg;
+    hero.querySelector('.pr-hero-sub').style.color = CONFIG.colorHeroSubtext;
+
+    var glow = document.createElement('style');
+    glow.textContent = '#portfolio-root .pr-hero::before { background: radial-gradient(circle, ' + CONFIG.colorHeroGlow + ' 0%, transparent 70%); }';
+    document.head.appendChild(glow);
+
+    var logo = R.querySelector('.pr-logo');
+    css(logo, { color: CONFIG.colorHeroText });
+    logo.querySelector('.pr-logo-sub').style.color = CONFIG.colorHeroSubtext;
+
+    var navBtn = R.querySelector('.pr-nav-btn');
+    navBtn.style.setProperty('background', CONFIG.colorHeroAccent, 'important');
+    navBtn.style.setProperty('color', CONFIG.colorHeroBg, 'important');
+
+    var pill = R.querySelector('.pr-promo-pill');
+    css(pill, { background: CONFIG.colorHeroPillBg, borderColor: CONFIG.colorHeroPillBorder });
+    R.querySelector('.pr-pill-label').style.color = CONFIG.colorHeroAccent;
+    R.querySelector('.pr-pill-price').style.color = CONFIG.colorHeroAccent;
+    R.querySelector('.pr-pill-text').style.color  = CONFIG.colorHeroSubtext;
+
+    var scrollHint = R.querySelector('.pr-scroll-hint');
+    scrollHint.style.color = CONFIG.colorHeroScrollHint;
+    var sh = document.createElement('style');
+    sh.textContent = '#portfolio-root .pr-scroll-hint::before { background: ' + CONFIG.colorHeroScrollHint + '; }';
+    document.head.appendChild(sh);
+
+    /* niches section */
+    var nichesSec = R.querySelector('#pr-niches');
+    css(nichesSec, { background: CONFIG.colorNichesBg, color: CONFIG.colorNichesTitle });
+    nichesSec.querySelector('.pr-section-label').style.color = CONFIG.colorNichesLabel;
+    nichesSec.querySelector('.pr-section-title').style.color = CONFIG.colorNichesTitle;
+
+    /* how section */
+    var howSec = R.querySelector('#pr-how');
+    css(howSec, { background: CONFIG.colorHowBg });
+    howSec.querySelector('.pr-section-label').style.color = CONFIG.colorHowLabel;
+    howSec.querySelector('.pr-section-title').style.color = CONFIG.colorHowTitle;
+
+    /* promo section */
+    var promoSec = R.querySelector('#pr-promo');
+    css(promoSec, { background: CONFIG.colorPromoBg });
+    css(R.querySelector('#pr-promo-inner'), { background: CONFIG.colorPromoInnerBg });
+    var badge = R.querySelector('.pr-promo-badge');
+    css(badge, { background: CONFIG.colorPromoBadgeBg, borderColor: CONFIG.colorPromoBadgeBorder, color: CONFIG.colorPromoBadgeText });
+    R.querySelector('#pr-promo-price').style.color  = CONFIG.colorPromoPrice;
+    R.querySelector('#pr-promo-pages').style.color  = CONFIG.colorPromoPages;
+    R.querySelector('#pr-promo-desc').style.color   = CONFIG.colorPromoDesc;
+    R.querySelector('#pr-promo-then').style.color   = CONFIG.colorPromoThen;
+
+    /* btn */
+    var btn = R.querySelector('.pr-btn-tg');
+    btn.style.setProperty('background', CONFIG.colorBtnBg, 'important');
+    btn.style.setProperty('color', CONFIG.colorBtnText, 'important');
+
+    /* footer */
+    var footer = R.querySelector('.pr-footer');
+    css(footer, { background: CONFIG.colorFooterBg, color: CONFIG.colorFooterText });
+    R.querySelector('.pr-footer-logo').style.setProperty('color', CONFIG.colorFooterLogo, 'important');
+  }
+
+  function buildHero() {
+    R.querySelector('.pr-hero-tag').textContent = CONFIG.heroTagText;
+
+    var h = R.querySelector('#pr-hero-heading');
+    h.innerHTML =
+      '<span style="display:block">' + CONFIG.heroLine1 + '</span>' +
+      '<span style="display:block;color:' + CONFIG.colorHeroAccent + '">' + CONFIG.heroLine2 + '</span>' +
+      '<span style="display:block">' + CONFIG.heroLine3 + '</span>';
+
+    R.querySelector('#pr-hero-sub').textContent = CONFIG.heroSubtitle;
+    R.querySelector('.pr-scroll-hint').textContent = CONFIG.heroScrollText;
+
+    var navCta = R.querySelector('#pr-nav-cta');
+    navCta.href = tgLink;
+    navCta.textContent = CONFIG.telegramBtnText;
+
+    R.querySelector('#pr-pill-label').textContent = CONFIG.promoTitle;
+    R.querySelector('#pr-pill-price').textContent = CONFIG.promoPrice;
+    R.querySelector('#pr-pill-text').textContent  = CONFIG.promoDescription;
+  }
+
+  function buildNiches() {
+    var grid = R.querySelector('#pr-niches-grid');
+    CONFIG.niches.forEach(function(n, i) {
+      var isLast = i === CONFIG.niches.length - 1;
+      var card = document.createElement('div');
+      card.className = 'pr-niche-card' + (isLast ? ' pr-niche-cta' : '');
+      card.setAttribute('data-index', i);
+
+      var iconBg    = isLast ? CONFIG.colorNicheCtaIconBg  : CONFIG.colorNicheIconBg;
+      var iconColor = isLast ? CONFIG.colorNicheCtaLabel   : CONFIG.colorNicheIconText;
+      var labelClr  = isLast ? CONFIG.colorNicheCtaLabel   : CONFIG.colorNicheLabel;
+      var descClr   = isLast ? CONFIG.colorNicheCtaDesc    : CONFIG.colorNicheDesc;
+      var cardBg    = isLast ? CONFIG.colorNicheCtaBg      : CONFIG.colorNicheCardBg;
+      var cardBd    = isLast ? CONFIG.colorNicheCtaBorder  : CONFIG.colorNicheCardBorder;
+
+      card.style.background   = cardBg;
+      card.style.borderColor  = cardBd;
+
+      card.innerHTML =
+        '<div class="pr-niche-icon-wrap" style="background:' + iconBg + ';color:' + iconColor + '">' + n.abbr + '</div>' +
+        '<div class="pr-niche-label" style="color:' + labelClr + '">' + n.label + '</div>' +
+        '<div class="pr-niche-desc" style="color:' + descClr + '">' + n.desc + '</div>';
+
+      if (!isLast) {
+        card.addEventListener('mouseenter', function() {
+          this.style.borderColor = CONFIG.colorNicheCardHoverBorder;
+          this.style.boxShadow = '0 8px 24px ' + CONFIG.colorNicheCardHoverShadow;
+        });
+        card.addEventListener('mouseleave', function() {
+          this.style.borderColor = CONFIG.colorNicheCardBorder;
+          this.style.boxShadow = 'none';
+        });
+      } else {
+        card.addEventListener('click', function() { window.open(tgLink, '_blank'); });
+        card.addEventListener('mouseenter', function() {
+          this.style.borderColor = CONFIG.colorHeroAccent;
+        });
+        card.addEventListener('mouseleave', function() {
+          this.style.borderColor = CONFIG.colorNicheCtaBorder;
+        });
+      }
+
+      grid.appendChild(card);
+    });
+  }
+
+  function buildHow() {
+    R.querySelector('#pr-how-title').textContent = CONFIG.howTitle;
+    var grid = R.querySelector('#pr-steps-grid');
+    CONFIG.steps.forEach(function(s) {
+      var el = document.createElement('div');
+      el.className = 'pr-step-card';
+      el.style.borderTopColor = CONFIG.colorHowBorder;
+      el.innerHTML =
+        '<div class="pr-step-num" style="color:' + CONFIG.colorHowNum + '">' + s.num + '</div>' +
+        '<div class="pr-step-title" style="color:' + CONFIG.colorHowStepTitle + '">' + s.title + '</div>' +
+        '<p class="pr-step-text" style="color:' + CONFIG.colorHowStepText + '">' + s.text + '</p>';
+      grid.appendChild(el);
+    });
+  }
+
+  function buildPromo() {
+    R.querySelector('.pr-promo-badge').textContent   = CONFIG.promoTitle;
+    R.querySelector('#pr-promo-price').textContent   = CONFIG.promoPrice;
+    R.querySelector('#pr-promo-pages').textContent   = CONFIG.promoPages;
+    R.querySelector('#pr-promo-desc').textContent    = CONFIG.promoDescription;
+    R.querySelector('#pr-promo-then').textContent    = "Пiсля акцiї — " + CONFIG.regularPrice;
+
+    var cta = R.querySelector('#pr-promo-cta');
+    cta.href = tgLink;
+    R.querySelector('#pr-cta-text').textContent = CONFIG.telegramBtnText;
+  }
+
+  function buildFooter() {
+    R.querySelector('#pr-footer-copy').textContent =
+      '\u00A9 ' + new Date().getFullYear() + ' \u00B7 Лендiнги для локального бiзнесу';
+  }
+
+  function observeAnimations() {
+    if (!window.IntersectionObserver) return;
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(e) {
+        if (e.isIntersecting) {
+          e.target.classList.add('pr-visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    R.querySelectorAll('.pr-niche-card, .pr-step-card').forEach(function(el, i) {
+      el.style.animationDelay = (0.05 * i) + 's';
+      observer.observe(el);
+    });
+  }
+
+  applyColors();
+  buildHero();
+  buildNiches();
+  buildHow();
+  buildPromo();
+  buildFooter();
+  observeAnimations();
+
+})();
+</script>
+
+=== КІНЕЦЬ КОДУ ===
+
+================================================================
+ЧАСТИНА 3 — ЩО ДЕ ЗМІНЮВАТИ
+================================================================
+
+ВСІ ЗМІНИ РОБЛЯТЬСЯ ТІЛЬКИ В БЛОЦІ var CONFIG = { ... }
+Шукайте коментарі /* ЗМІНИТИ */ у коді — вони стоять поруч із кожним параметром.
+
+----- КОНТАКТИ -----
+telegramUsername    — вставте ваш username Telegram БЕЗ символу @
+                      Наприклад: "mylandingua" (не "@mylandingua")
+telegramBtnText     — текст на всіх кнопках Telegram
+
+----- ТЕКСТИ -----
+heroLine1 / heroLine2 / heroLine3 — три рядки великого заголовку героя
+                      heroLine2 відображається кольором акценту
+heroSubtitle        — підзаголовок під заголовком
+promoTitle          — назва акції (наприклад "Перші 3 замовники")
+promoPrice          — ціна акції (наприклад "$150")
+promoPages          — уточнення (наприклад "до 7 секцій")
+promoDescription    — повний текст опису акції
+regularPrice        — ціна після акції (рядок "Після акції — ...")
+howTitle            — заголовок секції "Як це працює"
+
+----- КРОКИ -----
+steps — масив з 3 кроків. Кожен крок має:
+  num   — номер кроку ("01", "02", "03")
+  title — назва кроку
+  text  — опис кроку
+
+----- НІШІ -----
+niches — масив карток. Кожна картка:
+  abbr  — 1-2 літери для іконки (НЕ використовуйте емодзі — Tilda показує знаки питання)
+          Наприклад: "JK" для японської кухні, "E1" для електрика
+  label — назва ніші
+  desc  — короткий опис
+Остання картка в масиві завжди відображається як CTA (кнопка "написати") —
+можете змінити її abbr/label/desc, але не видаляйте.
+
+----- КОЛЬОРИ -----
+Усі кольори зібрані на початку CONFIG, згруповані по секціях:
+  colorHero*      — кольори Hero (темна секція вгорі)
+  colorNiche*     — кольори секції нішів
+  colorHow*       — кольори секції "Як це працює"
+  colorPromo*     — кольори блоку акції
+  colorBtn*       — кольори кнопки Telegram
+  colorFooter*    — кольори футера
+
+Щоб змінити колір — замініть значення в лапках на будь-який HEX або rgba().
+Приклад: "#e8ff4a"  змінити на  "#ff6b35"
+
+----- ЧАСТІ ПИТАННЯ -----
+Q: Кнопка Telegram не спрацьовує?
+A: Перевірте telegramUsername — він має бути БЕЗ @
+
+Q: Текст відображається як знаки питання?
+A: Видаліть будь-які емодзі з полів abbr, label, desc у масиві niches
+
+Q: Хочу додати нову нішу?
+A: Скопіюйте рядок { abbr: "XX", label: "...", desc: "..." },
+   і вставте ПЕРЕД останнім елементом масиву (перед карткою "Ваша ніша")
+
+Q: Хочу прибрати акційний блок?
+A: Знайдіть у HTML <!-- PROMO --> і видаліть секцію pr-promo-section разом із вмістом
+
+Q: Як підключити англійську версію?
+A: Продублюйте весь блок T123 на окрему англійську сторінку Tilda
+   і замініть тексти в CONFIG на англійські — структура коду залишається та сама.
+
+================================================================
